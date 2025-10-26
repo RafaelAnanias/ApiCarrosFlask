@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>{{ title }}</h2>
+
+    <form method="POST" action="">
+        <div>
+            <label for="marca">Marca:</label>
+            <input type="text" id="marca" name="marca" value="{{ carro.marca if carro else '' }}" required>
+        </div>
+        <div>
+            <label for="modelo">Modelo:</label>
+            <input type="text" id="modelo" name="modelo" value="{{ carro.modelo if carro else '' }}" required>
+        </div>
+        <div>
+            <label for="ano">Ano:</label>
+            <input type="number" id="ano" name="ano" value="{{ carro.ano if carro else '' }}" required>
+        </div>
+        <div>
+            <button type="submit" class="btn btn-new">Salvar</button>
+            <a href="{{ url_for('main.index') }}" class="btn" style="background-color: #6c757d; color: white;">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}
